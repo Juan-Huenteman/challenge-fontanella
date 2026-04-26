@@ -3,7 +3,7 @@
 ## Monorepo
 
 - **`apps/backend`**: API NestJS; TypeORM, migraciones, validación con `class-validator`, documentación en Swagger (`/api/docs`).
-- **`apps/web`**: Next.js (App Router), Tailwind; consume la API con `fetch` y `NEXT_PUBLIC_API_URL` (URL absoluta; CORS en el API hacia el origen del front).
+- **`apps/frontend`**: Next.js (App Router), Tailwind; consume la API con `fetch` y `NEXT_PUBLIC_API_URL` (URL absoluta; CORS en el API hacia el origen del front).
 
 ## Backend
 
@@ -28,7 +28,7 @@
 
 - **postgres**: volumen persistente, `healthcheck` con `pg_isready`.
 - **backend**: build multi-stage; `healthcheck` HTTP a `http://127.0.0.1:3001/health` (Node embebido en el `CMD` del check).
-- **web**: build Next **standalone**; `healthcheck` a `http://127.0.0.1:3000/health`. Depende de **backend** con `condition: service_healthy` para no marcar el front *healthy* antes que la API.
+- **frontend** (Compose): build Next **standalone**; `healthcheck` a `http://127.0.0.1:3000/health`. Depende de **backend** con `condition: service_healthy` para no marcar el front *healthy* antes que la API.
 
 ## Observabilidad (opcional)
 

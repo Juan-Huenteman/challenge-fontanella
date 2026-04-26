@@ -8,7 +8,7 @@ Monorepo de **citas legales** entre clientes y abogados: calendario, reservas co
 |-------------|------------|
 | Estructura  | npm workspaces |
 | API         | NestJS 10, TypeORM, class-validator, Luxon, Swagger, OpenTelemetry (opcional) |
-| Web         | Next.js 14 (App Router), Tailwind, Luxon, FullCalendar |
+| Frontend     | Next.js 14 (App Router), Tailwind, Luxon, FullCalendar |
 | Base de datos | PostgreSQL 16 |
 | Contenedores | Docker Compose |
 
@@ -22,9 +22,9 @@ docker compose up --build
 
 - **Postgres** (`localhost:5432`): usuario / contraseña / base: `legal` / `legal` / `legal_appointments` (sólo desarrollo; cambiar en producción).
 - **API** `http://localhost:3001` — documentación: `http://localhost:3001/api/docs`
-- **Web** `http://localhost:3000` — en la imagen se define `NEXT_PUBLIC_API_URL` apuntando a la API (desde el navegador, `http://localhost:3001`).
+- **Frontend** `http://localhost:3000` — en la imagen se define `NEXT_PUBLIC_API_URL` apuntando a la API (desde el navegador, `http://localhost:3001`).
 
-**Healthchecks (Compose):** el servicio `postgres` usa `pg_isready`. `backend` y `web` marcan *healthy* cuando responden `200` en `GET /health` (misma ruta, cada uno en su puerto). `web` espera a `backend: service_healthy`. Orden: Postgres → API → front.
+**Healthchecks (Compose):** el servicio `postgres` usa `pg_isready`. `backend` y `frontend` marcan *healthy* cuando responden `200` en `GET /health` (misma ruta, cada uno en su puerto). `frontend` espera a `backend: service_healthy`. Orden: Postgres → API → front.
 
 Carga de datos de ejemplo (tras el primer arranque):
 
@@ -39,7 +39,7 @@ docker compose run --rm backend node dist/src/seed.js
 1. **Base:** PostgreSQL accesible; variables alineadas con `apps/backend/.env.example`.
 2. **Instalación** (raíz del repo): `npm install`
 3. **Backend:** `npm run dev:backend` (por defecto puerto 3001; migraciones al arranque vía `migrationsRun`).
-4. **Frontend:** copiar `apps/web/.env.example` → `NEXT_PUBLIC_API_URL=http://localhost:3001`, luego `npm run dev:web`.
+4. **Frontend:** copiar `apps/frontend/.env.example` → `NEXT_PUBLIC_API_URL=http://localhost:3001`, luego `npm run dev:frontend`.
 
 **Migraciones por CLI (alternativa al arranque de Nest):** `cd apps/backend && npm run migration:run` (usa `typeorm.datasource.ts`).
 
