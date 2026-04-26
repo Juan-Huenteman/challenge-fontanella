@@ -1,0 +1,19 @@
+{
+  "name": "legal-appointments-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:db": "docker compose up -d postgres",
+    "dev:db:down": "docker compose stop postgres",
+    "dev:backend": "npm run start:dev -w apps/backend",
+    "dev:web": "npm run dev -w apps/web",
+    "build:backend": "npm run build -w apps/backend",
+    "build:web": "npm run build -w apps/web",
+    "test:backend": "npm run test -w apps/backend",
+    "seed:backend": "npm run seed -w apps/backend",
+    "seed:backend:dev": "npm run seed:dev -w apps/backend"
+  }
+}
